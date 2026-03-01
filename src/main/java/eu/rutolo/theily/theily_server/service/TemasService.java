@@ -1,8 +1,10 @@
 package eu.rutolo.theily.theily_server.service;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+import java.util.UUID;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -36,5 +38,29 @@ public class TemasService {
         }
         Tema t = temas.get(new Random().nextInt(temas.size()));  
         return temaDiarioRepo.save(new TemaDiario(t, LocalDate.now()));
+    }
+
+    public void saveTemas(List<Tema> temas) {
+        for (Tema t : temas) {
+            t.setId(UUID.randomUUID());
+            temaRepo.save(t);
+        }
+    }
+
+    public List<Tema> getAllTemas() {
+        return temaRepo.findAll();
+    }
+
+    public List<TemaDiario> getAllTemasDiarios() {
+        ArrayList<TemaDiario> result = new ArrayList<>();
+        temaDiarioRepo.findAllByOrderByFecha().forEach(result::add);
+        return result;
+    }
+
+    public TemaDiario saveTemaDiario(TemaDiario temaDiario) {
+        if (!temaRepo.existsById(temaDiario.getTema().getId())) {
+            throw new RuntimeException("El tema especificado no existe");
+        }
+        return temaDiarioRepo.save(temaDiario);
     }
 }

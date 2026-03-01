@@ -4,24 +4,29 @@ import java.util.UUID;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
-import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 /**
  * Los posibles temas del día.
  */
 @Data
 @Entity
-@AllArgsConstructor
+@NoArgsConstructor
 public class Tema {
 
     @Id
-    private final UUID id;
-    private final String nombre;
+    private UUID id;
+    private String nombre;
     private String descripcion;
 
     public Tema(String nombre) {
+        this(nombre, "");
+    }
+
+    public Tema(String nombre, String descripcion) {
         this.id = UUID.randomUUID();
         this.nombre = nombre;
+        this.descripcion = descripcion;
     }
 }

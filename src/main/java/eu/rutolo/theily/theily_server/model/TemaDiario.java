@@ -5,19 +5,19 @@ import java.time.LocalDate;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
-import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 /**
  * Clase que define el tema diario.
  */
 @Data
 @Entity
-@AllArgsConstructor  // Creo que le hace falta al hibernate
+@NoArgsConstructor
 public class TemaDiario {
 
     @Id
-    private final LocalDate fecha;
+    private LocalDate fecha;
     @ManyToOne
     private Tema tema;
 

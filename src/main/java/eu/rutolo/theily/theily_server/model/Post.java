@@ -5,21 +5,21 @@ import java.util.UUID;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
-import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 /**
  * Un post relacionado con el tema del día.
  */
 @Data
 @Entity
-@AllArgsConstructor // Creo que le hace falta al hibernate
+@NoArgsConstructor
 public class Post {
 
     @Id
-    private final UUID id;
+    private UUID id;
     @ManyToOne
-    private final TemaDiario tema;
+    private TemaDiario tema;
     private String contenido;
     @ManyToOne
     private Usuario autor;

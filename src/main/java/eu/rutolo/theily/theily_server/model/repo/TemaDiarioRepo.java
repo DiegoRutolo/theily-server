@@ -11,4 +11,6 @@ public interface TemaDiarioRepo extends CrudRepository<TemaDiario, LocalDate> {
 
     TemaDiario findByFecha(LocalDate fecha);
 
+    Iterable<TemaDiario> findAllByOrderByFecha();
+
 }
