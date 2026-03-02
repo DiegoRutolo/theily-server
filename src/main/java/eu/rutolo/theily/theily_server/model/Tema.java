@@ -29,4 +29,10 @@ public class Tema {
         this.nombre = nombre;
         this.descripcion = descripcion;
     }
+
+    public void validar() throws IllegalArgumentException {
+        if (nombre == null || nombre.isBlank()) {
+            throw new IllegalArgumentException("El nombre del tema es obligatorio");
+        }
+    }
 }

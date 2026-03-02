@@ -13,6 +13,7 @@ import eu.rutolo.theily.theily_server.model.Tema;
 import eu.rutolo.theily.theily_server.model.TemaDiario;
 import eu.rutolo.theily.theily_server.model.repo.TemaDiarioRepo;
 import eu.rutolo.theily.theily_server.model.repo.TemaRepo;
+import eu.rutolo.theily.theily_server.service.exception.NoDataException;
 
 @Service
 public class TemasService {
@@ -32,16 +33,17 @@ public class TemasService {
     }
 
     private TemaDiario generarTemaDiario() {
-        List<Tema> temas = temaRepo.findAll();
+        List<Tema> temas = getAllTemas();
         if (temas.isEmpty()) {
-            throw new RuntimeException("No hay temas disponibles");
+            throw new NoDataException("No hay temas disponibles");
         }
-        Tema t = temas.get(new Random().nextInt(temas.size()));  
+        Tema t = temas.get(new Random().nextInt(temas.size()));
         return temaDiarioRepo.save(new TemaDiario(t, LocalDate.now()));
     }
 
     public void saveTemas(List<Tema> temas) {
         for (Tema t : temas) {
+            t.validar();
             t.setId(UUID.randomUUID());
             temaRepo.save(t);
         }
@@ -59,7 +61,7 @@ public class TemasService {
 
     public TemaDiario saveTemaDiario(TemaDiario temaDiario) {
         if (!temaRepo.existsById(temaDiario.getTema().getId())) {
-            throw new RuntimeException("El tema especificado no existe");
+            throw new NoDataException("El tema especificado no existe");
         }
         return temaDiarioRepo.save(temaDiario);
     }
