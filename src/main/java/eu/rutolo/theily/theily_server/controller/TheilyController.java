@@ -4,8 +4,6 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ProblemDetail;
-import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -15,25 +13,12 @@ import org.springframework.web.bind.annotation.RestController;
 import eu.rutolo.theily.theily_server.model.Tema;
 import eu.rutolo.theily.theily_server.model.TemaDiario;
 import eu.rutolo.theily.theily_server.service.TemasService;
-import eu.rutolo.theily.theily_server.service.exception.NoDataException;
 
 @RestController
 public class TheilyController {
 
 	@Autowired
 	private TemasService temasService;
-
-	@ResponseStatus(HttpStatus.BAD_REQUEST)
-	@ExceptionHandler(Exception.class)
-	public ProblemDetail handleException(Exception e) {
-		return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, e.getMessage());
-	}
-
-	@ResponseStatus(HttpStatus.UNPROCESSABLE_CONTENT)
-	@ExceptionHandler(NoDataException.class)
-	public ProblemDetail handleException(NoDataException e) {
-		return ProblemDetail.forStatusAndDetail(HttpStatus.UNPROCESSABLE_CONTENT, e.getMessage());
-	}
 
 	/**
 	 * Devuelve lista de temas
@@ -45,9 +30,11 @@ public class TheilyController {
 
 	/**
 	 * Crea temas nuevos. Los parámetros se reciben en el body de la petición como
-	 * una lista JSON. 
-	 * El id se genera automáticamente, por lo que si se recibe uno, se ignora. El nombre es obligatorio. 
-	 * Si todos los objetos se crean correctamente, devuelve un código 201 (CREATED). Si la petición no es correta devuelve un error 400.
+	 * una lista JSON.
+	 * El id se genera automáticamente, por lo que si se recibe uno, se ignora. El
+	 * nombre es obligatorio.
+	 * Si todos los objetos se crean correctamente, devuelve un código 201
+	 * (CREATED). Si la petición no es correta devuelve un error 400.
 	 */
 	@PostMapping("/tema/new")
 	@ResponseStatus(HttpStatus.CREATED)
